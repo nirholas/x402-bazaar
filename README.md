@@ -122,7 +122,7 @@ const { opportunities } = findArbitrage(snap.items, { minSpreadPct: 50 });
 const providers = listProviders(snap.items);
 ```
 
-Zero dependencies in `src/core`: runs in Node 20+, Cloudflare Workers, Deno, Bun and browsers.
+Zero dependencies in `src/core`: only web-standard APIs (`fetch`, `URL`, `AbortController`). Tested on Node 22+ and the Cloudflare Workers fetch handler; Deno, Bun and browsers should work but are not in CI.
 
 ## Self-host
 
@@ -179,7 +179,7 @@ Each facilitator only indexes its own endpoints. The Bazaar sweeps all of them, 
 
 **Does it cost anything?**
 
-The MCP server over stdio and self-hosting are free. A hosted deployment gives each IP a free tier, then answers HTTP 402 with x402 terms ($0.01 per call in USDC on Base or Solana), or accepts an API key.
+The MCP server over stdio and self-hosting are free. A hosted deployment can meter its tool API: each IP gets a free tier, and if the operator sets a receiving wallet (PAYTO_BASE / PAYTO_SOLANA), calls past it answer HTTP 402 with x402 terms ($0.01 in USDC on Base or Solana) or take an API key. Without a wallet configured, nothing is ever charged.
 
 **Can it pay for me?**
 

@@ -1,3 +1,4 @@
+import { explorerLink } from './explorer.js';
 // public/bazaar.js — discovery UI logic.
 //
 // Talks to /api/bazaar/list and /api/bazaar/search, renders normalized result
@@ -538,22 +539,12 @@ function renderReceipt(out) {
 	const net = out.payment?.network || '';
 	const explorer = explorerLink(net, tx);
 	const head = explorer
-		? `<a href="${explorer}" target="_blank" rel="noopener">on-chain receipt</a> · ${escape(net)} · ${escape(short(tx))}`
+		? `<a href="${escape(explorer)}" target="_blank" rel="noopener">on-chain receipt</a> · ${escape(net)} · ${escape(short(tx))}`
 		: `paid${net ? ` on ${escape(net)}` : ''}${tx ? ' · ' + escape(short(tx)) : ''}`;
 	const body = typeof out.result === 'string' ? out.result : JSON.stringify(out.result, null, 2);
 	return `${head}\n\n${escape(body)}`;
 }
 
-function explorerLink(net, tx) {
-	if (!tx) return null;
-	if (net.startsWith('solana')) return `https://solscan.io/tx/${tx}`;
-	if (net.includes('8453')) return `https://basescan.org/tx/${tx}`;
-	if (net.includes('84532')) return `https://sepolia.basescan.org/tx/${tx}`;
-	if (net.includes('42161')) return `https://arbiscan.io/tx/${tx}`;
-	if (net.includes('10')) return `https://optimistic.etherscan.io/tx/${tx}`;
-	if (net.includes('137')) return `https://polygonscan.com/tx/${tx}`;
-	return null;
-}
 
 function short(s) {
 	if (!s) return '';
