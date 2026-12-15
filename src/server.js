@@ -7,7 +7,7 @@ import { searchServices, listServices, getService, serviceContext, catalogStatus
 export default defineServer({
 	name: 'x402-bazaar',
 	title: 'x402 Bazaar',
-	version: '1.0.0',
+	version: '1.0.1',
 	description: "A live, searchable market for every paid API and MCP tool an AI agent can buy with x402, merged across every facilitator into one catalog. Search by capability, provider or type; see the exact price, network and recipient; pay any endpoint in one click.",
 	instructions: "x402 Bazaar reads the merged x402 catalog (every public facilitator, deduplicated, refreshed continuously). All tools are read-only and never move money. Prices are USD-normalized from USDC/USDT (10000 atomic = $0.01). To actually buy a listing: get_service for its payment terms, then pay with any x402 client. Part of the three.ws x402 market: x402-bazaar (search), x402-providers (operator profiles), x402-arbitrage (price spreads).",
 	homepage: 'https://three.ws/bazaar',

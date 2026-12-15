@@ -1,6 +1,6 @@
 {
   "name": "x402-bazaar",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "x402 Bazaar: Search every paid API and MCP tool AI agents can buy over x402, merged across facilitators. No API key.",
   "contextFileName": "plugins/x402-bazaar/skills/x402-bazaar/SKILL.md",
   "mcpServers": {
